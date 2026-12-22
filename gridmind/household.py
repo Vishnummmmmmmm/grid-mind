@@ -1,6 +1,7 @@
 """Turns one household's uploaded readings into a data check, fault days, a 48-hour forecast and battery savings."""
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import threading
@@ -178,6 +179,12 @@ class Analyser:
         out = {"data": info, "forecast": {"timestamps": self._local(index[n:]), "solar_kwh": ahead[:, 0].round(3).tolist(), "load_kwh": ahead[:, 1].round(3).tolist()}}
         out["faults"] = self._faults(y, known, static, df.index)
         out["battery"] = self._battery(raw, bands, index, h, n)
+        # Every whole day as a column of 48 brightness values, for the page's sunshine picture.
+        first = int(np.flatnonzero(df.index.hour * 2 + df.index.minute // 30 == 1)[0])
+        days = raw[first:first + (n - first) // 48 * 48, 0].reshape(-1, 48)
+        top = max(float(np.nanquantile(days, 0.995)), 1e-3)
+        out["sunshine"] = {"first_day": str(df.index[first].date()), "days": len(days),
+                           "levels": base64.b64encode((255 * np.clip(np.nan_to_num(days) / top, 0, 1)).astype(np.uint8).tobytes()).decode()}
         last = slice(max(0, n - 48 * 14), n)
         out["history"] = {"timestamps": self._local(df.index[last]), "solar_kwh": self._clean(raw[last, 0]), "load_kwh": self._clean(raw[last, 1])}
         return out
