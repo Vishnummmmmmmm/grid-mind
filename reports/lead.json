@@ -1,0 +1,20 @@
+{
+  "test_buildings": 60,
+  "test_days": 19752,
+  "anomalous_days_pct": 4.37,
+  "lstm_autoencoder": {
+    "average_precision": 0.103,
+    "roc_auc": 0.715,
+    "f1": 0.212
+  },
+  "isolation_forest": {
+    "average_precision": 0.086,
+    "roc_auc": 0.649,
+    "f1": 0.116
+  },
+  "z_score": {
+    "average_precision": 0.092,
+    "roc_auc": 0.697,
+    "f1": 0.188
+  }
+}
