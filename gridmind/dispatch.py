@@ -113,9 +113,10 @@ class FleetEnv(VecEnv):
         self.actions = actions
 
     def step_wait(self):
-        _, load, solar, price, peak = self.data
+        obs, load, solar, price, peak = self.data
         use, s, p, k = load[self.h, self.t], solar[self.h, self.t], price[self.t], peak[self.t]
-        r = sim.step(self.soc, self.actions[:, 0] * sim.BATTERY.power_kw, use, s, p, k)
+        last = obs[self.h, self.t]
+        r = sim.step(self.soc, to_power(self.actions[:, 0], last[:, 1], last[:, 2]), use, s, p, k)
         gain = sim.costs(use - s, 0, p, k)["objective"] - r["objective"]
         # Stored energy is credited at a typical value so charging is not punished before it pays off.
         gain += 0.12 * (r["soc"] - self.soc)
@@ -142,10 +143,16 @@ def rule_action(soc, last_load, last_solar, peak_now):
     return np.where(peak_now, -np.maximum(net, 0), np.maximum(-net, 0))
 
 
+def to_power(action, last_load, last_solar):
+    """The agent adjusts plain self-consumption. Squaring gives fine control near zero, where homes usually operate:
+    with a direct -5..5 kW action, exploration noise dwarfs the ~1 kW a home has to shift and the agent learns to do nothing."""
+    return (last_solar - last_load) / sim.DT + sim.BATTERY.power_kw * action * np.abs(action)
+
+
 def agent_action(agent, obs, soc):
     obs = obs.copy()
     obs[:, 0] = soc / sim.BATTERY.capacity_kwh
-    return agent.predict(obs, deterministic=True)[0][:, 0] * sim.BATTERY.power_kw
+    return to_power(agent.predict(obs, deterministic=True)[0][:, 0], obs[:, 1], obs[:, 2])
 
 
 # ---- stages: each writes its own file so independent parts can run side by side ----
@@ -182,7 +189,7 @@ def train_agent(steps: int, threads: int) -> None:
     obs = build_obs(p["load"], p["solar"], p["price"], p["peak"], p["known"], p["fc"]["home"], p["fc"]["price"], p["fc"]["org"], p["lo"], p["hi"])
     env = FleetEnv(obs, *view(p))
     agent = PPO("MlpPolicy", env, n_steps=128, batch_size=2048, n_epochs=8, learning_rate=lambda f: 6e-4 * f + 3e-5, gamma=0.99,
-                gae_lambda=0.95, ent_coef=0.0, seed=0, device="cpu", policy_kwargs=dict(net_arch=[128, 128], log_std_init=-0.7))
+                gae_lambda=0.95, ent_coef=0.0, seed=0, device="cpu", policy_kwargs=dict(net_arch=[128, 128], log_std_init=-1.2))
     agent.learn(steps)
     agent.save(ART / "agent")
     print("trained", steps, flush=True)
