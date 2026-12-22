@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pt binary
+*.pkl binary
+*.ubj binary
+*.zip binary
+*.png binary
