@@ -31,6 +31,16 @@ def made_up_home(days: int = 60) -> pd.DataFrame:
     return pd.DataFrame({"timestamp": t.strftime("%Y-%m-%d %H:%M"), "load_kwh": load.round(3), "solar_kwh": solar.round(3)})
 
 
+def sunshine_year(a: dict) -> None:
+    """The homepage picture: one column per day of 2012, one row per half-hour, brightness = average output of all homes."""
+    from PIL import Image
+    lo = INDEX.get_loc(pd.Timestamp("2012-01-01 00:30"))
+    fleet = np.nanmean(a["solar"][:, lo:lo + 366 * 48] / a["kwp"][:, None], 0).reshape(366, 48).T
+    alpha = (255 * np.clip(fleet / np.quantile(fleet, 0.997), 0, 1) ** 0.9).astype(np.uint8)
+    rgba = np.dstack([np.full_like(alpha, c) for c in (255, 178, 26)] + [alpha])
+    Image.fromarray(rgba, "RGBA").save(WEB / "sunshine-2012.png", optimize=True)
+
+
 def main() -> None:
     a = forecast.load_arrays()
     panel, scale = forecast.home_panel(a)
@@ -56,12 +66,16 @@ def main() -> None:
             rows.append((load[0] * 2, solar[0] * 2, r["energy"][0] * 2, soc[0]))
         soc = r["soc"]
     load, solar, power, stored = np.round(np.array(rows).T, 3).tolist()
+    sunshine_year(a)
+    money = json.loads((ROOT / "reports" / "dispatch.json").read_text())
     home, price = (json.loads((ROOT / "reports" / f"forecast_{k}.json").read_text()) for k in ("home", "price"))
     rows = [{"name": n, "gridmind": round(r["live"]["nmae_pct"]), "naive": round(r["seasonal_naive"]["nmae_pct"])}
             for n, r in (("Solar output", home["solar"]), ("Electricity used in one home", home["load"]), ("Wholesale price", price["price"]))]
     out = {"day": {"t": [(x - pd.Timedelta("30min")).isoformat() for x in INDEX[span]], "load_kw": load, "solar_kw": solar, "battery_kw": power, "soc_kwh": stored},
            "note": f"A real day, {(DAY - pd.Timedelta('30min')).day} {DAY:%B %Y}, in a home in Ausgrid's area of New South Wales with {a['kwp'][h]:.1f} kW of solar. "
                    f"The {b.capacity_kwh:g} kWh battery is simulated, and power costs {BUY:.0f}c to buy and earns {SELL:.0f}c to sell.",
+           "money": {"homes": money["homes"], **{k: round(money["controllers"][c]["bill_saving_per_home_year"]) for k, c in
+                                                (("gridmind", "milp_with_m1_forecast"), ("rule", "rule"), ("perfect", "milp_perfect_foresight"))}},
            "accuracy": {"homes": int(len(a["load"])), "rows": rows,
                         "note": "Error is the average miss as a share of the average value, so lower is better. One home's use is hard to predict: people are irregular. "
                                 "These tests used recorded weather, so solar will be less accurate with a real forecast."}}
