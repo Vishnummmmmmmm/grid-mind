@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GridMind fleet</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/ops.css">
+</head>
+<body>
+<header>
+  <h1>GridMind</h1>
+  <p id="asof" aria-live="polite">Connecting</p>
+  <button id="signout" type="button" hidden>Forget key</button>
+</header>
+
+<form id="login" hidden>
+  <label for="key">Viewer key</label>
+  <input id="key" type="password" autocomplete="off" required>
+  <button type="submit">Open fleet</button>
+  <p id="login-error" role="alert"></p>
+</form>
+
+<main id="main" hidden>
+  <p id="problem" role="alert" hidden></p>
+  <section class="lead" aria-labelledby="grid-title">
+    <div class="lead-text">
+      <h2 id="grid-title">Power drawn from the grid</h2>
+      <p id="headline"></p>
+      <dl id="facts"></dl>
+    </div>
+    <div class="lead-chart">
+      <div class="bar">
+        <div class="legend"><span class="k with"></span>With batteries <span class="k without"></span>Without batteries</div>
+        <div class="range" role="group" aria-label="Time range">
+          <button type="button" data-hours="24">24 h</button><button type="button" data-hours="48" aria-pressed="true">48 h</button><button type="button" data-hours="168">7 days</button>
+        </div>
+      </div>
+      <figure id="grid" class="chart tall"></figure>
+      <h3>Spot price, $/MWh</h3>
+      <figure id="price" class="chart short"></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <h2 id="next-title">Next 48 hours</h2>
+    <p class="note">Line is the median forecast. The band runs from the 10th to the 90th percentile.</p>
+    <div class="three">
+      <div><h3>Solar, kW</h3><figure id="f-solar" class="chart"></figure></div>
+      <div><h3>Household load, kW</h3><figure id="f-load" class="chart"></figure></div>
+      <div><h3>Spot price, $/MWh</h3><figure id="f-price" class="chart"></figure></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="homes-title">
+    <div class="bar">
+      <h2 id="homes-title">Homes</h2>
+      <label class="check"><input type="checkbox" id="only"> Only homes needing attention</label>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="homes-title">
+      <table>
+        <thead><tr><th>Home</th><th>Health</th><th>Battery</th><th class="n">Setpoint</th><th class="n">Solar size</th><th class="n">Saved</th></tr></thead>
+        <tbody id="homes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="acc-title">
+    <h2 id="acc-title">Forecast accuracy, last 7 days</h2>
+    <p id="drift"></p>
+    <table class="small"><thead><tr><th>Series</th><th class="n">Error now</th><th class="n">Error at release</th><th class="n">Inside band (target 80%)</th></tr></thead><tbody id="acc"></tbody></table>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="/static/charts.js"></script>
+<script src="/static/ops.js"></script>
+</body>
+</html>
