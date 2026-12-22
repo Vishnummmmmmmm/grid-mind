@@ -1,0 +1,127 @@
+{
+  "windows": 5940,
+  "unit": "kWh per half-hour",
+  "solar": {
+    "live_model": "xgboost",
+    "live": {
+      "mae": 0.0337,
+      "nmae_pct": 26.4735,
+      "mae_by_horizon": {
+        "1h": 0.0352,
+        "6h": 0.0317,
+        "24h": 0.0327,
+        "48h": 0.0348
+      },
+      "pinball": 0.0105,
+      "p10_p90_coverage_pct": 88.4945
+    },
+    "tft": {
+      "mae": 0.0364,
+      "nmae_pct": 28.5818,
+      "mae_by_horizon": {
+        "1h": 0.0392,
+        "6h": 0.0347,
+        "24h": 0.0356,
+        "48h": 0.0372
+      },
+      "pinball": 0.0116,
+      "p10_p90_coverage_pct": 86.1476
+    },
+    "xgboost": {
+      "mae": 0.0337,
+      "nmae_pct": 26.4735,
+      "mae_by_horizon": {
+        "1h": 0.0352,
+        "6h": 0.0317,
+        "24h": 0.0327,
+        "48h": 0.0348
+      },
+      "pinball": 0.0105,
+      "p10_p90_coverage_pct": 88.4945
+    },
+    "seasonal_naive": {
+      "mae": 0.0602,
+      "nmae_pct": 47.3286,
+      "mae_by_horizon": {
+        "1h": 0.0645,
+        "6h": 0.0584,
+        "24h": 0.057,
+        "48h": 0.0628
+      }
+    },
+    "live_vs_naive_improvement_pct_95ci": [
+      39.1,
+      48.6
+    ],
+    "tft_vs_naive_improvement_pct_95ci": [
+      34.1,
+      44.8
+    ],
+    "tft_vs_xgboost_improvement_pct_95ci": [
+      -10.0,
+      -6.0
+    ]
+  },
+  "load": {
+    "live_model": "tft",
+    "live": {
+      "mae": 0.1669,
+      "nmae_pct": 46.1483,
+      "mae_by_horizon": {
+        "1h": 0.1557,
+        "6h": 0.162,
+        "24h": 0.166,
+        "48h": 0.169
+      },
+      "pinball": 0.0575,
+      "p10_p90_coverage_pct": 78.078
+    },
+    "tft": {
+      "mae": 0.1669,
+      "nmae_pct": 46.1483,
+      "mae_by_horizon": {
+        "1h": 0.1557,
+        "6h": 0.162,
+        "24h": 0.166,
+        "48h": 0.169
+      },
+      "pinball": 0.0575,
+      "p10_p90_coverage_pct": 78.078
+    },
+    "xgboost": {
+      "mae": 0.1731,
+      "nmae_pct": 47.8674,
+      "mae_by_horizon": {
+        "1h": 0.1634,
+        "6h": 0.1676,
+        "24h": 0.1726,
+        "48h": 0.175
+      },
+      "pinball": 0.06,
+      "p10_p90_coverage_pct": 75.9477
+    },
+    "seasonal_naive": {
+      "mae": 0.2259,
+      "nmae_pct": 62.4787,
+      "mae_by_horizon": {
+        "1h": 0.2261,
+        "6h": 0.223,
+        "24h": 0.2269,
+        "48h": 0.2258
+      }
+    },
+    "live_vs_naive_improvement_pct_95ci": [
+      24.2,
+      28.2
+    ],
+    "tft_vs_naive_improvement_pct_95ci": [
+      24.2,
+      28.2
+    ],
+    "tft_vs_xgboost_improvement_pct_95ci": [
+      3.3,
+      3.9
+    ]
+  },
+  "solar_mae_if_weather_forecast_is_just_yesterday": 0.0555
+}
