@@ -1,0 +1,93 @@
+{
+  "model": {
+    "f1": 0.6481,
+    "precision": 0.9778,
+    "recall": 0.4847,
+    "false_alarm_rate_pct": 0.66,
+    "average_precision": 0.8685,
+    "detected_pct_by_fault": {
+      "flat_line": 75.0,
+      "inverter_trip": 42.3,
+      "spikes": 78.8,
+      "clock_shift": 39.3,
+      "meter_bypass": 6.8
+    },
+    "detected_pct_by_hours_since_onset": {
+      "1h": 15.9,
+      "3h": 27.9,
+      "6h": 45.0,
+      "12h": 53.2,
+      "24h": 78.2,
+      "48h": 67.5
+    },
+    "right_type_when_flagged_pct": 99.7249
+  },
+  "isolation_forest": {
+    "f1": 0.3208,
+    "precision": 0.9492,
+    "recall": 0.193,
+    "false_alarm_rate_pct": 0.62,
+    "average_precision": 0.758,
+    "detected_pct_by_fault": {
+      "flat_line": 4.0,
+      "inverter_trip": 13.5,
+      "spikes": 69.5,
+      "clock_shift": 8.7,
+      "meter_bypass": 0.8
+    },
+    "detected_pct_by_hours_since_onset": {
+      "1h": 10.8,
+      "3h": 12.1,
+      "6h": 8.5,
+      "12h": 24.6,
+      "24h": 31.5,
+      "48h": 27.0
+    }
+  },
+  "z_score": {
+    "f1": 0.1798,
+    "precision": 0.9172,
+    "recall": 0.0997,
+    "false_alarm_rate_pct": 0.54,
+    "average_precision": 0.6003,
+    "detected_pct_by_fault": {
+      "flat_line": 3.3,
+      "inverter_trip": 0.5,
+      "spikes": 45.2,
+      "clock_shift": 0.5,
+      "meter_bypass": 0.3
+    },
+    "detected_pct_by_hours_since_onset": {
+      "1h": 4.4,
+      "3h": 4.2,
+      "6h": 3.7,
+      "12h": 14.8,
+      "24h": 20.7,
+      "48h": 11.0
+    }
+  },
+  "autoencoder_only": {
+    "f1": 0.1559,
+    "precision": 0.7258,
+    "recall": 0.0873,
+    "false_alarm_rate_pct": 1.98,
+    "average_precision": 0.45,
+    "detected_pct_by_fault": {
+      "flat_line": 1.5,
+      "inverter_trip": 1.5,
+      "spikes": 34.7,
+      "clock_shift": 4.2,
+      "meter_bypass": 1.8
+    },
+    "detected_pct_by_hours_since_onset": {
+      "1h": 3.4,
+      "3h": 2.1,
+      "6h": 2.2,
+      "12h": 6.2,
+      "24h": 20.9,
+      "48h": 16.3
+    }
+  },
+  "threshold": 0.9662059650887754,
+  "test_windows": 8000
+}
