@@ -1,0 +1,42 @@
+name: gridmind
+x-app: &app
+  build: {context: .., dockerfile: infra/Dockerfile}
+  image: gridmind:1.0.0
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+services:
+  db:
+    image: timescale/timescaledb:latest-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gridmind
+      POSTGRES_DB: gridmind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U gridmind"], interval: 5s, retries: 20}
+  api:
+    <<: *app
+    depends_on: {db: {condition: service_healthy}}
+    environment:
+      GRIDMIND_ENV: production
+      GRIDMIND_DATABASE_URL: postgresql+psycopg://gridmind:${POSTGRES_PASSWORD}@db:5432/gridmind
+      GRIDMIND_OPERATOR_KEY: ${GRIDMIND_OPERATOR_KEY:?set GRIDMIND_OPERATOR_KEY in infra/.env}
+      GRIDMIND_VIEWER_KEY: ${GRIDMIND_VIEWER_KEY:?set GRIDMIND_VIEWER_KEY in infra/.env}
+      GRIDMIND_CONTROLLER: ${GRIDMIND_CONTROLLER:-milp}
+      GRIDMIND_CONTACT_EMAIL: ${GRIDMIND_CONTACT_EMAIL:?set GRIDMIND_CONTACT_EMAIL in infra/.env}
+      # Only the reverse proxy on this machine can reach the port, so its client addresses can be trusted.
+      FORWARDED_ALLOW_IPS: "*"
+    # Bound to this machine only. Put a TLS reverse proxy (Caddy, nginx) in front and forward the Host header.
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *app
+    command: ["python", "-m", "gridmind.worker"]
+    healthcheck: {disable: true}
+    depends_on: {api: {condition: service_healthy}}
+    environment:
+      GRIDMIND_API_URL: http://api:8000
+      GRIDMIND_OPERATOR_KEY: ${GRIDMIND_OPERATOR_KEY}
+volumes: {dbdata: {}}
