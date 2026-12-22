@@ -1,0 +1,46 @@
+{
+  "2010": {
+    "consumption_kwh": 6980,
+    "published_consumption_kwh": 6980,
+    "generation_kwh": 2119,
+    "published_generation_kwh": 2119
+  },
+  "2011": {
+    "consumption_kwh": 6596,
+    "published_consumption_kwh": 6596,
+    "generation_kwh": 2083,
+    "published_generation_kwh": 2083
+  },
+  "2012": {
+    "consumption_kwh": 6387,
+    "published_consumption_kwh": 6387,
+    "generation_kwh": 2181,
+    "published_generation_kwh": 2181
+  },
+  "duplicates_removed": 0,
+  "negative_values_clipped": 0,
+  "homes_kept": 297,
+  "homes_dropped": {
+    "swapped_or_night_output": 2,
+    "missing": 1
+  },
+  "solar_irradiance_correlation_by_lag": {
+    "-3": 0.8451,
+    "-2": 0.9068,
+    "-1": 0.9456,
+    "0": 0.9591,
+    "1": 0.9465,
+    "2": 0.9089,
+    "3": 0.8485
+  },
+  "rows": 15624576,
+  "period": [
+    "2010-07-01 00:30:00",
+    "2013-07-01 00:00:00"
+  ],
+  "sites": [
+    "central_coast",
+    "hunter",
+    "sydney"
+  ]
+}
