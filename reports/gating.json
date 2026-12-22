@@ -1,0 +1,27 @@
+{
+  "weeks": 52,
+  "homes": 30,
+  "corrupted_time_pct": 5.3,
+  "time_in_safe_mode_pct": 5.8,
+  "results": {
+    "no_faults": {
+      "bill_saving_per_home_year": 46.1,
+      "objective_gain_per_home_year": 54.78,
+      "evening_peak_kw_per_home_after": 0.98,
+      "mean_evening_import_kw_after": 0.42
+    },
+    "faults_gate_off": {
+      "bill_saving_per_home_year": 45.16,
+      "objective_gain_per_home_year": 53.56,
+      "evening_peak_kw_per_home_after": 1.0,
+      "mean_evening_import_kw_after": 0.43
+    },
+    "faults_gate_on": {
+      "bill_saving_per_home_year": 43.29,
+      "objective_gain_per_home_year": 51.43,
+      "evening_peak_kw_per_home_after": 1.02,
+      "mean_evening_import_kw_after": 0.45
+    }
+  },
+  "gate_value_per_home_year": -2.13
+}

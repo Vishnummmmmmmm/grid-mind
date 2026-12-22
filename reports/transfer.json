@@ -1,0 +1,40 @@
+{
+  "metric": "nMAE % (lower is better)",
+  "test_period": [
+    "2018-12-10 00:30:00",
+    "2020-09-28 00:00:00"
+  ],
+  "windows_per_zone": 573,
+  "results": {
+    "germany_solar": {
+      "seasonal_naive": 33.4,
+      "zero_shot": 28.5,
+      "fine_tuned_8_weeks": 20.3,
+      "from_scratch_8_weeks": 77.2
+    },
+    "germany_load": {
+      "seasonal_naive": 4.6,
+      "zero_shot": 9.6,
+      "fine_tuned_8_weeks": 5.2,
+      "from_scratch_8_weeks": 10.3
+    },
+    "belgium_solar": {
+      "seasonal_naive": 42.0,
+      "zero_shot": 28.9,
+      "fine_tuned_8_weeks": 24.0,
+      "from_scratch_8_weeks": 76.1
+    },
+    "belgium_load": {
+      "seasonal_naive": 4.6,
+      "zero_shot": 8.2,
+      "fine_tuned_8_weeks": 4.9,
+      "from_scratch_8_weeks": 8.5
+    },
+    "germany_price": {
+      "seasonal_naive": 29.5,
+      "zero_shot": 24.3,
+      "fine_tuned_8_weeks": 23.0,
+      "from_scratch_8_weeks": 24.7
+    }
+  }
+}
