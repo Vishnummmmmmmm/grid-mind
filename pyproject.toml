@@ -1,0 +1,28 @@
+[project]
+name = "gridmind"
+version = "1.0.0"
+requires-python = ">=3.12"
+description = "Forecasting, health checks and battery dispatch for a virtual power plant"
+dependencies = [
+  "numpy==2.2.6", "pandas==2.3.3", "scipy==1.16.3", "scikit-learn==1.7.2", "torch==2.9.1", "holidays>=0.80",
+  "fastapi==0.123.10", "uvicorn==0.38.0", "pydantic==2.12.5", "pydantic-settings==2.13.1", "sqlalchemy==2.0.48",
+  "xgboost==3.1.2", "psycopg[binary]>=3.2", "prometheus-client>=0.22", "httpx>=0.28",
+]
+[project.optional-dependencies]
+train = ["gymnasium==1.4.0", "stable-baselines3==2.9.2"]
+dev = ["pytest==9.0.1", "ruff"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["gridmind"]
+[tool.setuptools.package-data]
+gridmind = ["web/*"]
+[tool.ruff]
+line-length = 160
+[tool.ruff.lint]
+select = ["E", "F", "B", "W"]
+ignore = ["E501", "E701", "B905"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
