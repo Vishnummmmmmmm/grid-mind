@@ -65,7 +65,7 @@ def select() -> dict:
             loss = {k: float(np.nanmean(np.maximum(q * (truth - p), (q - 1) * (truth - p)))) for k, p in f.candidates(which, c, enc, dec, st, tft, level).items()}
             result["validation_pinball"][name] = {k: round(v, 5) for k, v in loss.items()}
             result["choice"][name] = min(loss, key=loss.get)
-    (forecast.ART / "champion.json").write_text(json.dumps(result, indent=2))
+    (forecast.ART / "champion.json").write_text(json.dumps(result, indent=2), newline="\n")  # hashed at release, so the bytes must not depend on the platform
     return result
 
 

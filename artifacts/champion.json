@@ -1,0 +1,24 @@
+{
+  "choice": {
+    "solar": "xgboost",
+    "load": "tft",
+    "price": "average"
+  },
+  "validation_pinball": {
+    "solar": {
+      "tft": 0.00745,
+      "xgboost": 0.00705,
+      "average": 0.00709
+    },
+    "load": {
+      "tft": 0.15661,
+      "xgboost": 0.16281,
+      "average": 0.15752
+    },
+    "price": {
+      "tft": 1.67967,
+      "xgboost": 1.65476,
+      "average": 1.61874
+    }
+  }
+}

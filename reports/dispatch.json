@@ -1,0 +1,63 @@
+{
+  "homes": 30,
+  "half_hours": 26256,
+  "battery": {
+    "capacity_kwh": 13.5,
+    "power_kw": 5.0,
+    "efficiency": 0.95,
+    "wear_per_kwh": 0.03,
+    "network_charge": 0.12,
+    "peak_target_kw": 0.5,
+    "peak_penalty": 0.1
+  },
+  "controllers": {
+    "rule": {
+      "bill_saving_per_home_year": 35.2,
+      "bill_saving_pct": 4.51,
+      "objective_gain_per_home_year": 40.56,
+      "evening_peak_kw_per_home_before": 2.01,
+      "evening_peak_kw_per_home_after": 1.48,
+      "mean_evening_import_kw_before": 0.9,
+      "mean_evening_import_kw_after": 0.53,
+      "cycles_per_home_year": 40.41,
+      "pct_of_perfect_objective": 30.25,
+      "pct_of_perfect_bill_saving": 36.76
+    },
+    "ppo": {
+      "bill_saving_per_home_year": 52.49,
+      "bill_saving_pct": 6.72,
+      "objective_gain_per_home_year": 49.12,
+      "evening_peak_kw_per_home_before": 2.01,
+      "evening_peak_kw_per_home_after": 1.67,
+      "mean_evening_import_kw_before": 0.9,
+      "mean_evening_import_kw_after": 0.59,
+      "cycles_per_home_year": 62.76,
+      "pct_of_perfect_objective": 36.63,
+      "pct_of_perfect_bill_saving": 54.82
+    },
+    "milp_with_m1_forecast": {
+      "bill_saving_per_home_year": 43.33,
+      "bill_saving_pct": 5.55,
+      "objective_gain_per_home_year": 51.67,
+      "evening_peak_kw_per_home_before": 2.01,
+      "evening_peak_kw_per_home_after": 1.01,
+      "mean_evening_import_kw_before": 0.9,
+      "mean_evening_import_kw_after": 0.43,
+      "cycles_per_home_year": 75.72,
+      "pct_of_perfect_objective": 38.53,
+      "pct_of_perfect_bill_saving": 45.24
+    },
+    "milp_perfect_foresight": {
+      "bill_saving_per_home_year": 95.76,
+      "bill_saving_pct": 12.26,
+      "objective_gain_per_home_year": 134.1,
+      "evening_peak_kw_per_home_before": 2.01,
+      "evening_peak_kw_per_home_after": 0.38,
+      "mean_evening_import_kw_before": 0.9,
+      "mean_evening_import_kw_after": 0.3,
+      "cycles_per_home_year": 86.9,
+      "pct_of_perfect_objective": 100.0,
+      "pct_of_perfect_bill_saving": 100.0
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "9b4588721329",
+  "created": "2026-12-22T18:42:53+00:00",
+  "files": {
+    "tft_home.pt": "ea0df6bf32af9c9df84876bf65d953d3a15f9f90dbca1856ce72f22f7f10db51",
+    "tft_price.pt": "4f6473acb522f3122671f73d7a02aae9568a88c83bb24adb73136a83a88c46e4",
+    "xgb_home_0.ubj": "b8c3d221c3b4efd39586e12435d3a7d76bcb5d4dd2e0a08eb2b5686a685370d7",
+    "xgb_home_1.ubj": "9729de0b2c43fdf2de59379056210a9a92e1d02e6e72dd7fb28c844d5adb2282",
+    "xgb_price_0.ubj": "d43d74a418ed8765433df51182b01955aa4c22ccafa58b628c4b8bd67c315127",
+    "champion.json": "fe73afa40aa06720b485f83d0b7dfd84bd3c3e42b78a012c5bd392b2b2338777",
+    "anomaly.pkl": "bc391421ed144f1ceef4c4bc7f331fabcf3b6ed649796278a7ad83a7610b632f",
+    "agent.zip": "98173f22c6ef9f3270028d9ec8e4601d0ad905682e2c4752db42c5cc4b007d35"
+  },
+  "metrics": {
+    "nmae_pct": {
+      "solar": 26.5,
+      "load": 46.1,
+      "price": 8.7
+    },
+    "anomaly_f1": 0.6481,
+    "dispatch_pct_of_perfect": 38.53
+  }
+}
