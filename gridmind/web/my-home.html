@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My home, GridMind</title><meta name="robots" content="noindex"><link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/site.css"></head>
-<body><div class="top"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">GridMind</a><span class="mut" id="who"></span><button class="link" id="logout" type="button">Log out</button></nav></div></div>
-<main class="wrap"><div class="app"><div>
-<form class="panel" id="upload" novalidate><h2>Add readings</h2><p class="error" id="error" role="alert"></p>
+<title>My home, GridMind</title><meta name="robots" content="noindex"><meta name="theme-color" content="#231437"><link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/site.css"></head>
+<body class="on-day"><header class="on-night"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">GridMind</a><span class="mut opt" id="who"></span><button class="link" id="logout" type="button">Log out</button></nav></div></header>
+<main>
+<section class="answer on-night"><div class="wrap"><h1>My home</h1><div id="empty"><p class="saved big">Your sunshine goes here</p><p class="lede">Add a file of readings below to see what a battery would have saved.</p></div><div id="answer" hidden></div></div></section>
+<section id="own" class="on-night" hidden><figure class="own" style="margin:0"><canvas id="sunshine" role="img"></canvas></figure><div class="wrap year-note"><span id="own-note"></span><span>Midnight at the top and bottom, noon in the middle</span></div></section>
+<div class="wrap app"><div id="results"><div id="out"></div></div><div><form id="upload" novalidate><h2>Add readings</h2><p class="error" id="error" role="alert"></p>
 <div class="field"><label for="file">CSV file <span class="hint">Columns: timestamp, load_kwh, solar_kwh. At least 14 days.</span></label><input id="file" type="file" accept=".csv,text/csv"><p style="margin:8px 0 0"><a href="/static/sample-home.csv" download>Download a sample file</a> <span class="mut">(made-up readings, 3 kW)</span></p></div>
 <div class="field"><label for="stamps">Each time in the file marks</label><select id="stamps"><option value="start">the start of the reading</option><option value="end">the end of the reading</option></select></div>
 <div class="field"><label for="region">Region</label><select id="region"><option value="sydney">Sydney</option><option value="central_coast">Central Coast</option><option value="hunter">Newcastle and Hunter</option></select></div>
@@ -14,10 +16,9 @@
 <div class="field"><label for="peak">3 pm to 9 pm rate, c/kWh</label><input id="peak" type="number" inputmode="decimal" min="0" max="300" step="any" value="30"></div>
 <div class="field"><label for="feed">Feed-in rate, c/kWh</label><input id="feed" type="number" inputmode="decimal" min="0" max="100" step="any" value="5"></div></div>
 <button class="btn" type="submit">Analyse my home</button><p class="mut" id="progress" role="status" style="margin:12px 0 0"></p></form>
-<div class="block" style="margin-top:28px"><h3>Saved files</h3><ul class="files" id="files"></ul></div>
-<div class="block"><h3>Data choices</h3><label class="tick"><input type="checkbox" id="improve"><span>GridMind may use my readings, without my email, to improve its forecasts and quality checks.</span></label><p class="mut" id="consent-state" role="status"></p>
+<div class="block"><h2>Saved files</h2><ul class="files" id="files"></ul></div>
+<div class="block"><h2>Data choices</h2><label class="tick"><input type="checkbox" id="improve"><span>GridMind may use my readings, without my email, to improve its forecasts and quality checks.</span></label><p class="mut" id="consent-state" role="status"></p>
 <button class="link" id="ask-delete" type="button">Delete my account</button>
-<form id="delete" hidden novalidate><p>This deletes your account, files and results. It cannot be undone.</p><div class="field"><label for="confirm">Password</label><input id="confirm" type="password" autocomplete="current-password"></div><p class="error" id="delete-error" role="alert"></p><button class="btn danger" type="submit">Delete account and data</button></form></div>
-</div><div id="results"><h1>My home</h1><p id="empty">Upload a file to see what a battery would have saved, your next 48 hours and any days that look wrong.</p><div id="out" hidden></div></div></div></main><div id="tip" role="status" hidden></div>
-<script src="/static/charts.js"></script><script src="/static/my-home.js"></script>
-</body></html>
+<form id="delete" hidden novalidate><p>This deletes your account, files and results. It cannot be undone.</p><div class="field"><label for="confirm">Password</label><input id="confirm" type="password" autocomplete="current-password"></div><p class="error" id="delete-error" role="alert"></p><button class="btn" type="submit">Delete account and data</button></form></div>
+</div></div></main>
+<div id="tip" role="status" hidden></div><script src="/static/charts.js"></script><script src="/static/my-home.js"></script></body></html>

@@ -35,40 +35,52 @@ async function open(id) { try { render(await api("/uploads/" + id)); } catch (e)
 async function remove(id) {
   if (!confirm("Delete this file and its results? This cannot be undone.")) return;
   await api("/uploads/" + id, { method: "DELETE" });
-  if (current && current.id === id) { current = null; $("out").hidden = true; $("empty").hidden = false; }
+  if (current && current.id === id) { current = null; $("out").replaceChildren(); $("answer").hidden = true; $("own").hidden = true; $("empty").hidden = false; }
   loadMe();
 }
 
 function render(u) {
   current = u;
-  const r = u.result, b = r.battery, out = $("out"), d = r.data;
-  $("empty").hidden = true; out.hidden = false;
+  const r = u.result, b = r.battery, d = r.data, days = Math.round(b.days);
   const best = Math.max(b.saving_gridmind, b.saving_simple);
-  const line = best < 0.5 ? `A ${b.battery_kwh} kWh battery would not have saved you money over these ${Math.round(b.days)} days.`
-    : `A ${b.battery_kwh} kWh battery would have saved about ${dollars(best)} over ${Math.round(b.days)} days.`;
-  const row = (n, cost, save) => h("tr", {}, h("th", { scope: "row", textContent: n }), h("td", { className: "num", textContent: dollars(cost) }), h("td", { className: "num", textContent: save == null ? "" : dollars(save) }));
+  $("empty").hidden = true; $("answer").hidden = false;
+  const most = Math.max(b.cost_without, b.cost_simple, b.cost_gridmind, 1);
+  const bill = (name, cost, save, cls) => { const bar = h("b"); bar.style.setProperty("--v", Math.max(0, cost) / most); return h("dd", { className: cls }, bar, h("span", {}, h("strong", { textContent: dollars(cost) }), ` ${name}${save == null ? "" : save >= 0.5 ? `, saves ${dollars(save)}` : save <= -0.5 ? `, costs ${dollars(-save)} more` : ", no saving"}`)); };
+  $("answer").replaceChildren(
+    h("p", { className: "saved big", textContent: best < 0.5 ? `A battery would not have saved you money in these ${days} days` : `A battery would have saved you ${dollars(best)} in ${days} days` }),
+    h("p", { className: "mut", textContent: `For a ${b.battery_kwh} kWh battery, on usage charges only. It leaves out daily supply charges and the price of the battery, and other seasons will differ.` }),
+    h("dl", { className: "err bills" }, bill("without a battery", b.cost_without, null, "was"), bill("storing spare solar", b.cost_simple, b.saving_simple, "was"), bill("with GridMind planning", b.cost_gridmind, b.saving_gridmind, "is")));
   const faults = r.faults.flagged;
   const fixed = [d.repeated_rows_removed && `${d.repeated_rows_removed} repeated rows removed`, d.negative_values_set_to_zero && `${d.negative_values_set_to_zero} negative values set to zero`, d.missing_pct && `${d.missing_pct}% of half-hours missing`].filter(Boolean);
-  out.replaceChildren(
-    h("p", { className: "saved", textContent: line }),
-    h("p", { className: "mut", textContent: "Usage charges only. It leaves out daily supply charges and the price of the battery, and other seasons will differ." }),
-    h("div", { className: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", { textContent: "How the battery is run" }), h("th", { className: "num", textContent: "Usage bill" }), h("th", { className: "num", textContent: "Saved" }))),
-      h("tbody", {}, row("No battery", b.cost_without), row("Simple: store spare solar, then use it", b.cost_simple, b.saving_simple), row("GridMind: plan with forecasts", b.cost_gridmind, b.saving_gridmind)))),
-    h("div", { className: "block", style: "margin-top:34px" }, h("h2", { textContent: "The 48 hours after your last reading" }), h("p", { className: "mut", textContent: "The line is the most likely value. The band is the likely range." }),
-      h("h3", { textContent: "Solar output, kWh per half-hour" }), h("figure", { className: "chart low", id: "c-solar" }), h("h3", { textContent: "Electricity used, kWh per half-hour", style: "margin-top:20px" }), h("figure", { className: "chart low", id: "c-load" })),
+  $("out").replaceChildren(
+    h("div", { className: "block" }, h("h2", { textContent: "The 48 hours after your last reading" }), h("p", { className: "mut", textContent: "The line is the most likely value. The band is the likely range. All in kWh per half-hour." }),
+      h("h3", { textContent: "Solar output" }), h("figure", { className: "chart", id: "c-solar" }), h("h3", { textContent: "Electricity used" }), h("figure", { className: "chart", id: "c-load", style: "margin-bottom:0" })),
     h("div", { className: "block" }, h("h2", { textContent: faults.length ? `${faults.length} of ${r.faults.days_checked} days look unusual` : "No unusual days found" }),
-      faults.length ? h("ul", {}, ...spans(faults).map(s => h("li", { textContent: `${s.from === s.to ? day(s.from) : day(s.from) + " to " + day(s.to)}: ${WHY[s.kind]}` }))) : h("p", { textContent: `${r.faults.days_checked} days were checked.` }),
+      faults.length ? h("ul", { className: "found" }, ...spans(faults).map(s => h("li", { textContent: `${s.from === s.to ? day(s.from) : day(s.from) + " to " + day(s.to)}: ${WHY[s.kind]}` }))) : h("p", { textContent: `${r.faults.days_checked} days were checked.` }),
       h("p", { className: "mut", textContent: "Holidays and visitors can look unusual too. The check misses some real faults, so ask your electrician or retailer if something seems wrong." })),
     h("div", { className: "block" }, h("h2", { textContent: "Your file" }), h("p", { textContent: `${d.rows.toLocaleString()} readings from ${day(d.from)} to ${day(d.to)}, ${d.minutes_between_readings} minutes apart.${fixed.length ? " " + fixed.join(", ") + "." : " Nothing needed fixing."}` }),
-      h("h3", { textContent: "Last 14 days, kWh per half-hour" }), h("div", { className: "legend" }, h("span", {}, h("i", { style: "background:var(--solar)" }), "Solar output"), h("span", {}, h("i", { style: "background:var(--use)" }), "Electricity used")), h("figure", { className: "chart", id: "c-hist" })));
+      h("h3", { textContent: "Electricity used in the last 14 days, kWh per half-hour" }), h("figure", { className: "chart", id: "c-hist", style: "margin-bottom:0" })));
+  sunshine(r.sunshine);
   draw();
+}
+/* The homepage picture, made from this home's own readings: a column per day, a row per half-hour */
+function sunshine(s) {
+  $("own").hidden = !s;
+  if (!s) return;
+  const c = $("sunshine"), v = Uint8Array.from(atob(s.levels), ch => ch.charCodeAt(0));
+  c.width = s.days; c.height = 48;
+  const g = c.getContext("2d"), px = g.createImageData(s.days, 48);
+  for (let d = 0; d < s.days; d++) for (let t = 0; t < 48; t++) px.data.set([255, 178, 26, v[d * 48 + t]], (t * s.days + d) * 4);
+  g.putImageData(px, 0, 0);
+  $("own-note").textContent = `Your sunshine: ${s.days} days from ${day(s.first_day + "T00:00")}. Dark columns are cloudy days, or days when the panels were off.`;
+  c.setAttribute("aria-label", $("own-note").textContent);
 }
 function draw() {
   if (!current) return;
   const r = current.result, f = r.forecast, o = { minSpan: 0.5, digits: 2 };
-  for (const [id, k, color] of [["c-solar", "solar_kwh", "var(--solar)"], ["c-load", "load_kwh", "var(--use)"]])
-    chart(id, f.timestamps, [{ name: "Forecast", color, values: f[k].map(v => v[1]), band: [f[k].map(v => v[0]), f[k].map(v => v[2])] }], "kWh", o);
-  chart("c-hist", r.history.timestamps, [{ name: "Solar output", color: "var(--solar)", values: r.history.solar_kwh }, { name: "Electricity used", color: "var(--use)", values: r.history.load_kwh }], "kWh", o);
+  for (const [id, k] of [["c-solar", "solar_kwh"], ["c-load", "load_kwh"]])
+    chart(id, f.timestamps, [{ name: "Forecast", color: "var(--fg)", values: f[k].map(v => v[1]), band: [f[k].map(v => v[0]), f[k].map(v => v[2])] }], "kWh", o);
+  chart("c-hist", r.history.timestamps, [{ name: "Electricity used", color: "var(--fg)", values: r.history.load_kwh }], "kWh", o);
 }
 let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(draw, 150); });
 
@@ -81,7 +93,7 @@ $("upload").addEventListener("submit", async e => {
   if (file.size > 5e6) { err.textContent = "The file is larger than 5 MB. Export a shorter period."; return; }
   btn.disabled = true; $("progress").textContent = "Checking the file and replaying your days. This usually takes under a minute.";
   const q = new URLSearchParams({ region: $("region").value, stamps: $("stamps").value, kwp: $("kwp").value, battery_kwh: $("battery").value, import_cents: $("buy").value, peak_cents: $("peak").value, feed_in_cents: $("feed").value });
-  try { render(await api("/uploads?" + q, { method: "POST", headers: { "Content-Type": "text/csv" }, body: file })); await loadMe(); $("results").scrollIntoView({ block: "start" }); }
+  try { render(await api("/uploads?" + q, { method: "POST", headers: { "Content-Type": "text/csv" }, body: file })); await loadMe(); scrollTo({ top: 0 }); }
   catch (x) { err.textContent = x.message; err.scrollIntoView({ block: "center" }); }
   btn.disabled = false; $("progress").textContent = "";
 });

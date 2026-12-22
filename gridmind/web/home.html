@@ -3,69 +3,68 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GridMind: see what a home battery would have saved you</title>
-<meta name="description" content="Upload your solar and electricity readings. GridMind forecasts your next two days, checks for meter faults and works out what a battery would have saved at your own rates.">
-<link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/site.css">
+<meta name="description" content="Upload your solar and electricity readings and see what a battery would have saved at your own rates. Built on real data from 297 homes in New South Wales.">
+<meta name="theme-color" content="#231437">
+<link rel="icon" href="/static/icon.svg"><link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/site.css">
 </head>
-<body>
+<body class="on-night">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap">
-  <nav aria-label="Main"><a class="brand" href="/">GridMind</a><a class="opt" href="#your-data">Adding your data</a><a class="opt" href="#accuracy">Accuracy</a><a class="opt" href="#questions">Questions</a><a href="/login">Log in</a><a class="btn" href="/signup">Create account</a></nav>
-  <div class="hero" id="main">
-    <h1>See what a home battery would have saved you</h1>
-    <div>
-      <p>Upload your solar and electricity readings. GridMind replays them with a battery, using your own electricity rates, before you spend anything on one.</p>
-      <div class="actions"><a class="btn" href="/signup">Create account</a><span class="mut">Free. For solar homes in New South Wales.</span></div>
+<header class="hero on-night">
+  <div class="wrap">
+    <nav aria-label="Main"><a class="brand" href="/">GridMind</a><a class="opt" href="#your-data">Adding your data</a><a class="opt" href="#tested">Test results</a><a class="opt" href="#questions">Questions</a><a href="/login">Log in</a></nav>
+    <h1>Save the noon sun for 7 pm</h1>
+    <div class="hero-row"><p class="lede">Upload your solar readings. GridMind works out what a home battery would have saved you, at the rates on your own bill.</p><a class="btn" href="/signup">Create a free account</a></div>
+  </div>
+  <div class="year" id="year"><img src="/static/sunshine-2012.png" width="366" height="48" alt="A band of solar output across 2012. It is widest in summer, narrow in June, and broken by dark streaks on cloudy days."><i></i></div>
+  <div class="wrap year-note"><span id="year-read">Every half-hour of 2012: average solar output of 297 real homes in New South Wales.</span><span>January to December, left to right</span></div>
+</header>
+<main id="main">
+<section class="day" id="day" aria-label="One day in a solar home">
+  <div class="stage on-night" id="stage"><div class="wrap">
+    <div class="clock big" id="clock" aria-hidden="true">12:00<small>am</small></div>
+    <p class="say" id="say">Scroll through one real day in a solar home.</p>
+    <div class="cell"><div class="nub"></div><div class="body"><div class="fill" id="fill"></div></div><p id="kwh"></p></div>
+    <div class="strip">
+      <div class="keys"><span><i></i>Solar output</span><span><i class="l"></i>Electricity used</span></div>
+      <svg id="strip" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" id="time" min="0" max="47" value="0" aria-label="Time of day">
+      <p class="source" id="sample-note"></p>
     </div>
-  </div>
-  <div class="stage" aria-labelledby="say">
-    <p class="say" id="say" aria-live="polite">Loading a sample day</p>
-    <div class="stage-head"><div class="legend"><span><i style="background:var(--solar)"></i>Solar output</span><span><i style="background:var(--use)"></i>Electricity used</span></div><span class="mut">kilowatts</span></div>
-    <figure class="chart" id="day"></figure>
-    <div class="stage-head"><div class="legend"><span><i style="background:var(--stored)"></i>Energy in the battery</span></div><span class="mut">kilowatt-hours</span></div>
-    <figure class="chart low" id="stored"></figure>
-    <label class="mut" for="time" style="font-weight:400;margin:8px 0 0">Move through the day</label>
-    <input type="range" id="time" min="0" max="47" value="24">
-    <p class="source" id="sample-note"></p>
-  </div>
-</div></div>
-<main>
-<section class="after" id="your-data"><div class="wrap split">
-  <div><h2>Adding your data</h2><p>You need one CSV file with at least 14 days of readings. Most solar inverter apps can export one.</p><p><a href="/static/sample-home.csv" download>Download a sample file</a> with made-up readings</p></div>
+  </div></div>
+</section>
+<section class="pad on-day" id="your-data"><div class="wrap two">
+  <div><h2>One file. Three columns.</h2><p class="lede" style="margin-top:26px">Most solar inverter apps can export it. You need at least 14 days of readings.</p><p><a href="/static/sample-home.csv" download>Download a sample file</a> with made-up readings</p></div>
   <ol class="steps">
-    <li><h3>Export your readings</h3><p>Any spacing from 5 minutes to 1 hour works. The first row names three columns:</p><pre>timestamp,load_kwh,solar_kwh
-2024-07-01 12:00,0.42,0.95
-2024-07-01 12:30,0.38,1.02</pre></li>
-    <li><h3>Create an account and upload</h3><p>Add your region, the size of your solar system and the rates on your electricity bill.</p></li>
-    <li><h3>Read your results</h3><p>They appear on the same page, usually in under a minute. You can delete the file at any time.</p></li>
+    <li><h3>Export your readings</h3><p>Any spacing from 5 minutes to 1 hour works. Name the columns like this:</p>
+      <table class="sheet"><thead><tr><th>timestamp</th><th>load_kwh</th><th>solar_kwh</th></tr></thead><tbody><tr><td>2024-07-01 12:00</td><td>0.42</td><td>0.95</td></tr><tr><td>2024-07-01 12:30</td><td>0.38</td><td>1.02</td></tr></tbody></table></li>
+    <li><h3>Add your rates</h3><p>Enter your region, the size of your solar system and what you pay and earn per kilowatt-hour.</p></li>
+    <li><h3>See your answer</h3><p>You get your savings, a forecast for the next 48 hours, and any days when the meter or panels look faulty. It usually takes under a minute.</p></li>
   </ol>
 </div></section>
-<section class="tint"><div class="wrap split">
-  <h2>What you get back</h2>
-  <div class="gets">
-    <div><h3>Battery savings at your rates</h3><p>Your last 60 days, replayed three ways: without a battery, with a simple battery timer, and with GridMind deciding.</p></div>
-    <div><h3>A forecast for the next 48 hours</h3><p>Expected solar output and electricity use, each with a likely range.</p></div>
-    <div><h3>Days when the readings look wrong</h3><p>A stuck meter, a tripped inverter or a sudden spike. It misses some faults, so a clean result does not prove the meter is fine.</p></div>
-  </div>
+<section class="pad on-sun" id="money" hidden><div class="wrap sum">
+  <div class="big" id="m-main"></div>
+  <div><h2 style="font-size:clamp(28px,3vw,44px);line-height:1.05">saved per home, per year, in our test</h2><p id="m-text" style="margin-top:22px"></p></div>
 </div></section>
-<section id="accuracy"><div class="wrap split">
-  <div><h2>How accurate it is</h2><p>Measured on 18 months of readings the models had never seen, from <span id="n-homes">real</span> homes around Sydney, Newcastle and the Central Coast.</p></div>
-  <div class="scroll"><table><thead><tr><th>Typical error over 48 hours</th><th class="num">GridMind</th><th class="num">Same time last week</th></tr></thead><tbody id="acc"></tbody></table><p class="source" id="acc-note"></p></div>
+<section class="pad on-day" id="tested"><div class="wrap two">
+  <div><h2>Tested on 18 months it had never seen</h2><p class="lede" style="margin-top:26px">How far off each 48-hour forecast was, on average. Shorter is better.</p><p class="mut" id="acc-note"></p></div>
+  <dl class="err" id="acc"></dl>
 </div></section>
-<section class="tint" id="privacy"><div class="wrap split">
-  <h2>Your readings stay yours</h2>
-  <div><p>Electricity readings can show when you are home. Only you can see yours when you log in, and you can download or delete them yourself.</p><p>We would like to use readings to improve the forecasts. That is a separate choice, it is off unless you turn it on, and everything works the same either way.</p><p><a href="/privacy">Read the privacy page</a></p></div>
+<section class="pad on-night" id="privacy"><div class="wrap two">
+  <h2>Your readings show when you are home</h2>
+  <div><p class="lede">So nobody else with an account can see them, and you can download or delete them whenever you like.</p><p>We would like to use readings to improve the forecasts. That is a separate choice, it is off unless you turn it on, and everything works the same either way.</p><p><a href="/privacy">Read the privacy page</a></p></div>
 </div></section>
-<section id="questions"><div class="wrap split">
-  <h2>Questions</h2>
+<section class="pad on-day" id="questions"><div class="wrap two">
+  <h2>Fair questions</h2>
   <div>
-    <details><summary>Does GridMind control my battery?</summary><p>No. The household page works out what a battery would have done. It does not connect to any equipment.</p></details>
-    <details><summary>I do not have solar. Can I use it?</summary><p>Not yet. The models were trained on homes with solar panels.</p></details>
-    <details><summary>Why only New South Wales?</summary><p>The training homes are all in Ausgrid's network area there. Results elsewhere would be less reliable, so it is limited to the places it was tested.</p></details>
-    <details><summary>Can I trust the savings figure?</summary><p>Treat it as an estimate. It covers up to 60 days, so a winter upload will not show summer savings. It does not include the price of the battery, and it uses recorded weather, which is kinder than a real forecast.</p></details>
-    <details><summary>My export has different column names</summary><p>Rename the three columns in the first row to timestamp, load_kwh and solar_kwh. The load column is everything the home used, not only what came from the grid.</p></details>
+    <details class="ask"><summary>Does GridMind control my battery?</summary><p>No. It works out what a battery would have done. It does not connect to any equipment.</p></details>
+    <details class="ask"><summary>Can I use it without solar?</summary><p>Not yet. The models were trained on homes with solar panels.</p></details>
+    <details class="ask"><summary>Why only New South Wales?</summary><p>The homes it learned from are all around Sydney, Newcastle and the Central Coast. Results elsewhere would be less reliable.</p></details>
+    <details class="ask"><summary>Can I trust the savings figure?</summary><p>Treat it as an estimate. It covers up to 60 days, so a winter upload will not show summer savings. It leaves out the price of the battery, and it uses recorded weather, which is kinder than a real forecast.</p></details>
+    <details class="ask"><summary>Will it catch every fault?</summary><p>No. In testing it found about half. A clean result does not prove your meter is fine.</p></details>
+    <p style="margin-top:44px"><a class="btn" href="/signup">Create a free account</a></p>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Footer"><a href="/signup">Create account</a><a href="/login">Log in</a><a href="/privacy">Privacy</a><a href="/ops">Fleet operators</a></nav><p>Built with data from Ausgrid (Solar home electricity data), AEMO and Open-Meteo. GridMind is not affiliated with them.</p></div></footer>
-<script src="/static/charts.js"></script><script src="/static/home.js"></script>
+<footer class="on-night"><div class="wrap"><nav aria-label="Footer"><a class="brand" href="/">GridMind</a><a href="/login">Log in</a><a href="/privacy">Privacy</a><a href="/ops">Fleet operators</a></nav><p class="mut">Data from Ausgrid (Solar home electricity data), AEMO and Open-Meteo. GridMind is not affiliated with them.</p></div></footer>
+<script src="/static/home.js"></script>
 </body></html>

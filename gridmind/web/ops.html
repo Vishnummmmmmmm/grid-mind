@@ -6,11 +6,12 @@
 <meta name="robots" content="noindex">
 <title>GridMind fleet</title>
 <link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/site.css">
 <link rel="stylesheet" href="/static/ops.css">
 </head>
-<body>
+<body class="on-night">
 <header>
-  <h1>GridMind</h1>
+  <a class="brand" href="/">GridMind</a>
   <p id="asof" aria-live="polite">Connecting</p>
   <button id="signout" type="button" hidden>Forget key</button>
 </header>
@@ -18,7 +19,7 @@
 <form id="login" hidden>
   <label for="key">Viewer key</label>
   <input id="key" type="password" autocomplete="off" required>
-  <button type="submit">Open fleet</button>
+  <button class="btn" type="submit">Open fleet</button>
   <p id="login-error" role="alert"></p>
 </form>
 
@@ -26,8 +27,8 @@
   <p id="problem" role="alert" hidden></p>
   <section class="lead" aria-labelledby="grid-title">
     <div class="lead-text">
-      <h2 id="grid-title">Power drawn from the grid</h2>
-      <p id="headline"></p>
+      <h1 id="grid-title">Power drawn from the grid</h1>
+      <p id="headline" class="big"></p>
       <dl id="facts"></dl>
     </div>
     <div class="lead-chart">

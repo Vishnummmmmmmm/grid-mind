@@ -58,12 +58,12 @@ async function refresh() {
     if (h) { homes = h; drawHomes(); }
     if (hist) {
       const g = hist.grid;
-      chart("grid", g.map(r => r.ts), [{ name: "Without batteries", color: "var(--without)", values: g.map(r => r.without_kw) }, { name: "With batteries", color: "var(--with)", values: g.map(r => r.with_kw) }], "kW");
+      chart("grid", g.map(r => r.ts), [{ name: "Without batteries", color: "var(--fg)", dash: "3 5", values: g.map(r => r.without_kw) }, { name: "With batteries", color: "var(--sun)", values: g.map(r => r.with_kw) }], "kW");
       const price = hist.price.filter(r => g.length && r.ts >= g[0].ts);  // same time axis as the chart above
-      chart("price", price.map(r => r.ts), [{ name: "Price", color: "var(--price)", values: price.map(r => r.price) }], "$/MWh");
+      chart("price", price.map(r => r.ts), [{ name: "Price", color: "var(--fg)", values: price.map(r => r.price) }], "$/MWh");
     }
-    if (out) for (const [id, key, color, unit] of [["f-solar", "solar_kw", "var(--with)", "kW"], ["f-load", "load_kw", "var(--with)", "kW"], ["f-price", "price_per_mwh", "var(--price)", "$/MWh"]])
-      chart(id, out.timestamps, [{ name: "Forecast", color, values: out[key].map(v => v[1]), band: [out[key].map(v => v[0]), out[key].map(v => v[2])] }], unit);
+    if (out) for (const [id, key, color, unit] of [["f-solar", "solar_kw", "var(--fg)", "kW"], ["f-load", "load_kw", "var(--fg)", "kW"], ["f-price", "price_per_mwh", "var(--fg)", "$/MWh"]])
+      chart(id, out.timestamps, [{ name: "Forecast", color, values: out[key].map(v => v[1]), bandOpacity: .5, band: [out[key].map(v => v[0]), out[key].map(v => v[2])] }], unit);
     if (acc) {
       const names = Object.keys(acc.last_7_days);
       $("drift").textContent = !names.length ? "Accuracy appears once the first stored forecasts can be checked." : acc.retrain_recommended ? "Retraining recommended: " + acc.drifting.join(", ") + " error is more than 30% above its level at release." : "No drift detected.";
