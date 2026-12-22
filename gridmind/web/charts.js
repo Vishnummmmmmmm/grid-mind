@@ -44,11 +44,11 @@ function chart(id, times, lines, unit, opts = {}) {
   });
   const path = vs => vs.map((v, i) => v == null ? "" : (i && vs[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
   for (const l of lines) {
-    if (l.band) el("path", { d: path(l.band[1]) + l.band[0].map((v, i) => [i, v]).reverse().map(([i, v]) => `L${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("") + "Z", fill: l.color, opacity: .18 }, svg);
-    el("path", { d: path(l.values), fill: "none", stroke: l.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    if (l.band) el("path", { d: path(l.band[1]) + l.band[0].map((v, i) => [i, v]).reverse().map(([i, v]) => `L${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("") + "Z", fill: "var(--sun)", opacity: l.bandOpacity ?? .6 }, svg);
+    el("path", { d: path(l.values), fill: "none", stroke: l.color, "stroke-width": 2.5, "stroke-linejoin": "round", ...(l.dash ? { "stroke-dasharray": l.dash } : {}) }, svg);
   }
   svg.setAttribute("aria-label", lines.map(l => `${l.name}: from ${Math.min(...l.values.filter(v => v != null)).toFixed(1)} to ${Math.max(...l.values.filter(v => v != null)).toFixed(1)} ${unit}`).join(". ") + ". Use the arrow keys to read values.");
-  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--ink)", visibility: "hidden" }, svg);
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--fg)", visibility: "hidden" }, svg);
   const dots = lines.map(l => el("circle", { r: 4, fill: l.color, stroke: "var(--bg)", "stroke-width": 2, visibility: "hidden" }, svg));
   let at = times.length - 1;
   const show = i => {
